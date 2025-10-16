@@ -1,0 +1,6 @@
+ name: John Doe,rollno:12345, mark 1: 50, mark 2: 45, total marks: 95
+name: prathna, rollno: None, mark1: 100, mark2: 100, total: 200
+name: prathna, rollno: None, mark1: 100, mark2: 100, total: 200
+name: prathna, rollno: None, mark1: 100, mark2: 100, total: 200
+name: prathna, rollno: None, mark1: 100, mark2: 100, total: 200
+name: prathna, rollno: None, mark1: 100, mark2: 100, total: 200

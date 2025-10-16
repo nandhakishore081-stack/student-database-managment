@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Database</title>
+    <style>
+        body {
+            background-color: pink;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            color: red;
+        }
+
+        label {
+            color: blue;
+        }
+
+        input[type="submit"] {
+            background-color: purple;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        input[type="text"] {
+            margin-bottom: 10px;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let m1 = document.getElementById("mark1").value;
+            let m2 = document.getElementById("mark2").value;
+            let n1 = Number(m1);
+            let n2 = Number(m2);
+
+            if (m1 === "" || isNaN(n1) || n1 < 0 || n1 > 100) {
+                alert("Mark 1 must be between 0 and 100.");
+                return false;
+            }
+
+            if (m2 === "" || isNaN(n2) || n2 < 0 || n2 > 100) {
+                alert("Mark 2 must be between 0 and 100.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Student Database</h1>
+
+    <h2>Add Student</h2>
+    <form action="/cgi-bin/student_data.py" method="post" onsubmit="return validateForm()">
+        <input type="hidden" name="formaction" value="add">
+        <label>Name:</label> <input type="text" name="name" required><br><br>
+        <label>Roll No:</label> <input type="text" name="rollnumber" required><br><br>
+        <label>Mark 1:</label> <input type="text" id="mark1" name="mark1" required><br><br>
+        <label>Mark 2:</label> <input type="text" id="mark2" name="mark2" required><br><br>
+        <input type="submit" value="Add Student">
+    </form>
+
+    <h2>View Students</h2>
+    <form action="/cgi-bin/student_data.py" method="post">
+        <input type="hidden" name="formaction" value="view">
+        <input type="submit" value="View Student Data">
+    </form>
+
+    <h2>Delete One Student</h2>
+    <form action="/cgi-bin/student_data.py" method="post">
+        <input type="hidden" name="formaction" value="delete">
+        <label>Roll No:</label> <input type="text" name="rollnumber" required>
+        <input type="submit" value="Delete Student">
+    </form>
+
+    <h2>Delete All Students</h2>
+    <form action="/cgi-bin/student_data.py" method="post">
+        <input type="hidden" name="formaction" value="deleteall">
+        <input type="submit" value="Delete All">
+    </form>
+    
+
+</body>
+</html>
+
+
